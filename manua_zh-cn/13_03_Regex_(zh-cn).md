@@ -32,6 +32,15 @@ local result = Regex.Match("あいうえお", "^あいう");
 ```
 local result = Regex.Replace("あいうえお", "^あいう", "aiu");　// "aiuえお"
 ```
+## Regex.ReplaceCapture()  
+对带编号的捕获组进行替换。  
+
+第一个参数指定要搜索的字符串，第二个参数指定正则表达式字符串，第三个参数指定替换后的字符串。  
+与 `Regex.Replace()` 不同，该方法可以使用 `$1` 等表示捕获组的控制字符，从而实现更复杂的替换。  
+
+```
+local result = Regex.ReplaceCapture("あいうえお", "^(あ)(い)(う)", "$3$2$1"); // "ういあえお"
+```
 
 ## Regex.IsValid()
 判断输入的参数模式字符串是否作为正则表达式是适当的。
