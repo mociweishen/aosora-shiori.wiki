@@ -22,7 +22,25 @@ talk OnNadenade {
 
 ## TalkTimer.RandomTalk
 
-指定触发随机对话所调用的函数。
+您可以设置一个函数，作为随机对话调用。
+
+## TalkTimer.RandomTalkHandler
+
+您可以设置在触发随机对话时调用的函数。  
+如果未设置或为 null，则使用 `TalkTimer.CallRandomTalk()` 来触发随机对话。
+
+通常不需要设置此项，但当您希望在 TalkTimer 触发随机对话的时机执行任意处理时，可以使用它。  
+返回值将成为随机对话，因此可以像下面这样，在执行某些任意处理之后再执行随机对话：
+```
+TalkTimer.RandomTalkHandler = function {
+
+// 某些处理....
+
+return TalkTimer.CallRandomTalk();
+};
+```
+您也可以不使用 `TalkTimer.CallRandomTalk()`，而是让其说出任意内容。  
+不过，`TalkTimer.CallRandomTalk()` 还具有重置 `TalkTimer.RandomTalkElapsedSeconds` 的作用，因此如果不使用它，请自行重置。否则 `RandomTalkHandler` 会被连续调用。
 
 ## TalkTimer.KeyRandomTalkIntervalSeconds
 
