@@ -42,7 +42,7 @@ return TalkTimer.CallRandomTalk();
 您也可以不使用 `TalkTimer.CallRandomTalk()`，而是让其说出任意内容。  
 不过，`TalkTimer.CallRandomTalk()` 还具有重置 `TalkTimer.RandomTalkElapsedSeconds` 的作用，因此如果不使用它，请自行重置。否则 `RandomTalkHandler` 会被连续调用。
 
-## TalkTimer.KeyRandomTalkIntervalSeconds
+## TalkTimer.RandomTalkIntervalSeconds
 
 随机对话的间隔秒。指定为0则禁用随机对话。
 
